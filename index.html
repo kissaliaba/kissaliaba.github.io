@@ -23,7 +23,7 @@
 <main id="creatorDashboardPage" class="page creator-page">
   <div class="topbar"><div><div class="eyebrow">CreatorFlow · 达人工作区</div><div class="title">工作台</div><div class="panel-sub">管理合作项目、肖像授权和内容交付</div></div><div class="top-actions"><button id="creatorRoleBack" class="creator-workspace-switch">切换到品牌工作区</button><div class="avatar">LT</div></div></div>
   <div class="creator-tabs"><button class="active" data-creator-tab="home">工作台</button><button data-creator-tab="projects">合作项目</button><button data-creator-tab="tasks">待我处理</button><button data-creator-tab="profile">我的资料</button><button data-creator-tab="settlement">结算记录</button></div>
-  <section class="creator-stats"><div class="creator-stat" data-creator-filter="invite"><div class="label">待处理合作邀请</div><strong>3</strong><small>需要在 48 小时内回应</small></div><div class="creator-stat" data-creator-filter="auth"><div class="label">待确认授权</div><strong>2</strong><small>确认使用范围后生效</small></div><div class="creator-stat" data-creator-filter="review"><div class="label">待审核内容</div><strong>2</strong><small>品牌已提交新版本</small></div><div class="creator-stat" data-creator-filter="publish"><div class="label">待发布项目</div><strong>1</strong><small>完成发布后回填链接</small></div></section>
+  <section class="creator-stats"><div class="creator-stat" data-creator-filter="invite"><button id="roleSwitch" class="creator-workspace-switch" style="margin:0 11px 18px;width:calc(100% - 22px)">切换到达人工作台</button><div class="label">待处理合作邀请</div><strong>3</strong><small>需要在 48 小时内回应</small></div><div class="creator-stat" data-creator-filter="auth"><button id="roleSwitch" class="creator-workspace-switch" style="margin:0 11px 18px;width:calc(100% - 22px)">切换到达人工作台</button><div class="label">待确认授权</div><strong>2</strong><small>确认使用范围后生效</small></div><div class="creator-stat" data-creator-filter="review"><button id="roleSwitch" class="creator-workspace-switch" style="margin:0 11px 18px;width:calc(100% - 22px)">切换到达人工作台</button><div class="label">待审核内容</div><strong>2</strong><small>品牌已提交新版本</small></div><div class="creator-stat" data-creator-filter="publish"><button id="roleSwitch" class="creator-workspace-switch" style="margin:0 11px 18px;width:calc(100% - 22px)">切换到达人工作台</button><div class="label">待发布项目</div><strong>1</strong><small>完成发布后回填链接</small></div></section>
   <div class="creator-layout"><div class="creator-side-stack"><section class="panel"><div class="panel-header"><div><div class="panel-title">合作项目</div><div class="panel-sub">你参与的全部项目及下一步行动</div></div><button class="secondary" data-creator-toast="已打开全部合作项目">查看全部</button></div><div class="creator-filterbar"><button class="active" data-creator-filterbar="all">全部</button><button data-creator-filterbar="invite">待回应</button><button data-creator-filterbar="auth">待授权</button><button data-creator-filterbar="review">待审核</button><button data-creator-filterbar="publish">待发布</button></div><div class="creator-list" id="creatorProjectList">
     <div class="creator-row" data-creator-stage="invite"><div><div class="product-name">HCH017 耳夹式蓝牙耳机</div><div class="sub">Yili Tech · 马来西亚 · 英语短视频</div></div><div><span class="creator-tag warn">待回应</span></div><div><div class="sub">截止 12 月 30 日</div><div class="sub">预计收益 ¥1,200</div></div><div><span class="creator-tag">1 条邀请</span></div><button class="secondary action" data-creator-toast="已打开 HCH017 合作邀请">查看邀请</button></div>
     <div class="creator-row" data-creator-stage="auth"><div><div class="product-name">Smart Watch S9</div><div class="sub">Nova Mobile · 新加坡 · 英语短视频</div></div><div><span class="creator-tag warn">待确认授权</span></div><div><div class="sub">截止 1 月 04 日</div><div class="sub">预计收益 ¥980</div></div><div><span class="creator-tag">2 个范围</span></div><button class="secondary action" data-creator-toast="已打开授权范围">确认授权</button></div>
@@ -42,7 +42,7 @@ function card(p){var pct=Math.round(p.done/p.total*100);return '<div class="proj
 function renderDashboard(){var q=(document.getElementById("dashboardSearch").value||"").toLowerCase();var rows=data.filter(function(p){return(currentFilter==="all"||p.state===currentFilter)&&(!q||(p.name+p.sku).toLowerCase().indexOf(q)>=0)});document.getElementById("dashboardProjects").innerHTML=rows.length?rows.map(card).join(""):'<div class="empty">没有匹配的项目</div>';bindProjectClicks()}
 function renderProjects(){var q=(document.getElementById("projectSearch").value||"").toLowerCase();var rows=data.filter(function(p){return(currentFilter==="all"||p.state===currentFilter)&&(!q||(p.name+p.sku).toLowerCase().indexOf(q)>=0)});document.getElementById("projectTable").innerHTML=rows.length?rows.map(function(p){var pct=Math.round(p.done/p.total*100);return '<div class="table-row" data-id="'+p.id+'"><div><b>'+p.name+'</b><div class="sku">'+p.sku+'</div></div><div><span class="status '+(p.state==="done"?"done":p.state==="todo"?"warn":"")+'">'+p.stage+'</span></div><div>'+p.done+'/'+p.total+' 已完成<div class="progress"><span style="width:'+pct+'%"></span></div></div><div>'+p.due+'</div><div class="hide-mobile">'+p.updated+'</div><div class="arrow">›</div></div>'}).join(""):'<div class="empty">没有匹配的项目</div>';document.querySelectorAll(".table-row").forEach(function(r){r.onclick=function(){openDetail(r.dataset.id)}})}
 function bindProjectClicks(){document.querySelectorAll(".project").forEach(function(r){r.onclick=function(){openDetail(r.dataset.id)}})}
-function openDetail(id){page("detail");document.getElementById("detailFrame").src="project-detail-prototype.html?project="+encodeURIComponent(id);currentProject=data.find(function(p){return p.id===id})||data[0];document.getElementById("detailTitle").textContent=currentProject.name;document.getElementById("detailMeta").textContent=currentProject.sku+" · "+currentProject.people+" 位达人 · 截止 "+currentProject.due;document.getElementById("detailStatus").textContent=currentProject.state==="done"?"已交付":"进行中";document.getElementById("metricPeople").textContent=currentProject.people;document.getElementById("metricDone").textContent=currentProject.done;var steps=["商品资料","达人匹配","内容制作","品牌审核","达人审核","交付"];var current=currentProject.state==="todo"?3:currentProject.state==="done"?6:4;document.getElementById("timeline").innerHTML=steps.map(function(s,i){var cls=i+1<current?"done":i+1===current?"current":"";return '<div class="step '+cls+'"><div class="step-dot">'+(i+1<current?"✓":i+1)+'</div><span>'+s+'</span></div>'}).join("");document.getElementById("creatorList").innerHTML=creators.slice(0,currentProject.people>3?3:currentProject.people).map(function(c){return '<div class="creator-card"><div class="creator-avatar">'+c[1]+'</div><div><div class="creator-name">'+c[0]+'</div><div class="creator-sub">'+c[2]+'</div></div><span class="status">'+c[3]+'</span></div>'}).join("");page("detail")}
+function openDetail(id){page("detail");document.getElementById("detailFrame").src="project-detail-prototype.html?project="+encodeURIComponent(id);return;currentProject=data.find(function(p){return p.id===id})||data[0];document.getElementById("detailTitle").textContent=currentProject.name;document.getElementById("detailMeta").textContent=currentProject.sku+" · "+currentProject.people+" 位达人 · 截止 "+currentProject.due;document.getElementById("detailStatus").textContent=currentProject.state==="done"?"已交付":"进行中";document.getElementById("metricPeople").textContent=currentProject.people;document.getElementById("metricDone").textContent=currentProject.done;var steps=["商品资料","达人匹配","内容制作","品牌审核","达人审核","交付"];var current=currentProject.state==="todo"?3:currentProject.state==="done"?6:4;document.getElementById("timeline").innerHTML=steps.map(function(s,i){var cls=i+1<current?"done":i+1===current?"current":"";return '<div class="step '+cls+'"><div class="step-dot">'+(i+1<current?"✓":i+1)+'</div><span>'+s+'</span></div>'}).join("");document.getElementById("creatorList").innerHTML=creators.slice(0,currentProject.people>3?3:currentProject.people).map(function(c){return '<div class="creator-card"><div class="creator-avatar">'+c[1]+'</div><div><div class="creator-name">'+c[0]+'</div><div class="creator-sub">'+c[2]+'</div></div><span class="status">'+c[3]+'</span></div>'}).join("");page("detail")}
 function openCreate(){document.getElementById("modalBg").style.display="grid"}
 document.querySelectorAll("[data-page]").forEach(function(b){b.onclick=function(){page(b.dataset.page);if(b.dataset.page==="projects")renderProjects()}})
 document.querySelectorAll("[data-nav]").forEach(function(b){b.onclick=function(){var navs=document.querySelectorAll("[data-nav]");var v=["review","delivery","assets","settings"][Array.prototype.indexOf.call(navs,b)];if(v){page("detail");document.getElementById("detailFrame").src="brand-ops-prototype.html?view="+v+"&embedded=1"}else toast("已打开")}})
@@ -86,96 +86,7 @@ document.querySelectorAll("[data-project-card]").forEach(function(card){card.onc
 document.querySelectorAll(".views .view").forEach(function(v){v.onclick=function(){var f=v.dataset.view==="due"?"due":v.dataset.view==="archive"?"archived":"all";centerFilter=f;document.querySelectorAll("[data-project-card]").forEach(function(x){x.classList.toggle("active",x.dataset.projectCard===f)});renderCenter()}});
 renderCenter();
 })();
-</script><script>document.getElementById("detailFrame")?.addEventListener("load",function(){try{var f=this,d=this.contentDocument;if(d){var s=d.createElement("style");s.textContent="html,body{margin:0!important;padding:0!important;overflow:hidden!important;}.shell{max-width:none!important;margin:0!important;padding:0 24px 50px 0!important;}body.embedded .side{display:none!important;}body.embedded .app{display:block!important;}body.embedded .main{width:100%!important;max-width:none!important;margin:0!important;}";d.head.appendChild(s);var fit=function(){document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";var host=document.getElementById("detailPage");if(host){host.style.height="100vh";host.style.maxHeight="100vh";host.style.overflowY="auto"}f.style.height=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight)+"px"};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(d.body)}}}catch(e){}});</script><script>(function(){var creatorPage=document.getElementById("creatorDashboardPage");var roleSwitch=document.getElementById("roleSwitch");var back=document.getElementById("creatorRoleBack");function toast(t){var e=document.getElementById("toast");if(!e)return;e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1600)}function showCreator(){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});creatorPage.classList.add("active");if(roleSwitch)roleSwitch.style.display="none"}function showBrand(){creatorPage.classList.remove("active");document.getElementById("dashboardPage").classList.add("active");if(roleSwitch)roleSwitch.style.display="block"}if(roleSwitch)roleSwitch.onclick=showCreator;if(back)back.onclick=showBrand;document.querySelectorAll("[data-creator-toast]").forEach(function(x){x.onclick=function(){toast(x.dataset.creatorToast)}});document.querySelectorAll("[data-creator-filterbar]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-filterbar]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");var f=b.dataset.creatorFilterbar;document.querySelectorAll(".creator-row").forEach(function(r){r.style.display=f==="all"||r.dataset.creatorStage===f?"grid":"none"})}});document.querySelectorAll("[data-creator-filter]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-filter]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");var f=b.dataset.creatorFilter;document.querySelectorAll(".creator-row").forEach(function(r){r.style.display=r.dataset.creatorStage===f?"grid":"none"})}});document.querySelectorAll("[data-creator-tab]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-tab]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");toast("已切换到"+b.textContent)}})})();</script>
-<!-- GitHub Pages uses a project subpath. Hash routes keep navigation shareable
-     without requiring server-side rewrites for /pages/. -->
-<script>
-(function () {
-  var routeNames = ['review', 'delivery', 'assets', 'settings'];
-
-  function setRoute(hash) {
-    if (window.location.hash === hash) applyRoute();
-    else window.location.hash = hash;
-  }
-
-  function applyRoute() {
-    var hash = window.location.hash.replace(/^#/, '');
-    if (!hash || hash === 'dashboard') {
-      page('dashboard');
-      var switcher = document.getElementById('roleSwitch');
-      if (switcher) switcher.style.display = 'block';
-      return;
-    }
-    if (hash === 'projects') {
-      page('projects');
-      renderProjects();
-      return;
-    }
-    if (hash === 'creator') {
-      document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
-      var creator = document.getElementById('creatorDashboardPage');
-      if (creator) creator.classList.add('active');
-      var switcher = document.getElementById('roleSwitch');
-      if (switcher) switcher.style.display = 'none';
-      return;
-    }
-    if (hash.indexOf('project/') === 0) {
-      openDetail(decodeURIComponent(hash.slice(8)));
-      return;
-    }
-    if (hash.indexOf('brand/') === 0) {
-      page('detail');
-      var view = hash.slice(6);
-      document.getElementById('detailFrame').src = 'brand-ops-prototype.html?view=' + encodeURIComponent(view) + '&embedded=1';
-    }
-  }
-
-  window.addEventListener('hashchange', applyRoute);
-  document.querySelectorAll('[data-page]').forEach(function (button) {
-    button.addEventListener('click', function () { if (button.dataset.page === 'projects') window.location.href = 'brand/?view=projects'; else setRoute('#' + button.dataset.page); });
-  });
-  document.querySelectorAll('[data-nav]').forEach(function (button, index) {
-    button.addEventListener('click', function () { setRoute('#brand/' + routeNames[index]); });
-  });
-  document.getElementById('toProjects').addEventListener('click', function () { window.location.href = 'brand/?view=projects'; });
-  document.getElementById('backProjects').addEventListener('click', function () { window.location.href = 'brand/?view=projects'; });
-  document.getElementById('roleSwitch').addEventListener('click', function () { setRoute('#creator'); });
-  document.getElementById('creatorRoleBack').addEventListener('click', function () { setRoute('#dashboard'); });
-
-  document.addEventListener('click', function (event) {
-    var project = event.target.closest('.project, .table-row, .project-table-row');
-    if (project && !event.target.closest('input, button')) {
-      var id = project.dataset.id || project.dataset.centerId;
-      if (id) window.location.href = 'brand/project/?project=' + encodeURIComponent(id);
-    }
-  });
-
-  applyRoute();
-})();
-</script></body></html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+</script><script>document.getElementById("detailFrame")?.addEventListener("load",function(){try{var f=this,d=this.contentDocument;if(d){var s=d.createElement("style");s.textContent="html,body{margin:0!important;padding:0!important;overflow:hidden!important;}.shell{max-width:none!important;margin:0!important;padding:0 24px 50px 0!important;}body.embedded .side{display:none!important;}body.embedded .app{display:block!important;}body.embedded .main{width:100%!important;max-width:none!important;margin:0!important;}";d.head.appendChild(s);var fit=function(){document.body.style.overflow="hidden";document.documentElement.style.overflow="hidden";var host=document.getElementById("detailPage");if(host){host.style.height="100vh";host.style.maxHeight="100vh";host.style.overflowY="auto"}f.style.height=Math.max(d.body.scrollHeight,d.documentElement.scrollHeight)+"px"};fit();if(window.ResizeObserver){new ResizeObserver(fit).observe(d.body)}}}catch(e){}});</script><script>(function(){var creatorPage=document.getElementById("creatorDashboardPage");var roleSwitch=document.getElementById("roleSwitch");var back=document.getElementById("creatorRoleBack");function toast(t){var e=document.getElementById("toast");if(!e)return;e.textContent=t;e.style.display="block";setTimeout(function(){e.style.display="none"},1600)}function showCreator(){document.querySelectorAll(".page").forEach(function(p){p.classList.remove("active")});creatorPage.classList.add("active");if(roleSwitch)roleSwitch.style.display="none"}function showBrand(){creatorPage.classList.remove("active");document.getElementById("dashboardPage").classList.add("active");if(roleSwitch)roleSwitch.style.display="block"}if(roleSwitch)roleSwitch.onclick=showCreator;if(back)back.onclick=showBrand;document.querySelectorAll("[data-creator-toast]").forEach(function(x){x.onclick=function(){toast(x.dataset.creatorToast)}});document.querySelectorAll("[data-creator-filterbar]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-filterbar]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");var f=b.dataset.creatorFilterbar;document.querySelectorAll(".creator-row").forEach(function(r){r.style.display=f==="all"||r.dataset.creatorStage===f?"grid":"none"})}});document.querySelectorAll("[data-creator-filter]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-filter]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");var f=b.dataset.creatorFilter;document.querySelectorAll(".creator-row").forEach(function(r){r.style.display=r.dataset.creatorStage===f?"grid":"none"})}});document.querySelectorAll("[data-creator-tab]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-creator-tab]").forEach(function(x){x.classList.remove("active")});b.classList.add("active");toast("已切换到"+b.textContent)}})})();</script></body></html>
 
 
 
