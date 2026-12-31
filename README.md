@@ -4,10 +4,8 @@ Yili Tech CreatorFlow 商业产品前端。浅色 Apple 风格，品牌方与达
 
 ## 本地启动
 
-在 PowerShell 中执行：
+在当前目录中执行：
 
-```powershell
-cd D:\AIGC\CreatorFlow-Aurora
 python -m http.server 4173
 ```
 
