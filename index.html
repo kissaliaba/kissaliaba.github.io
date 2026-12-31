@@ -152,7 +152,95 @@ renderCenter();
 
   applyRoute();
 })();
+</script><!-- GitHub Pages uses a project subpath. Hash routes keep navigation shareable
+     without requiring server-side rewrites for /pages/. -->
+<script>
+(function () {
+  var routeNames = ['review', 'delivery', 'assets', 'settings'];
+
+  function setRoute(hash) {
+    if (window.location.hash === hash) applyRoute();
+    else window.location.hash = hash;
+  }
+
+  function applyRoute() {
+    var hash = window.location.hash.replace(/^#/, '');
+    if (!hash || hash === 'dashboard') {
+      page('dashboard');
+      var switcher = document.getElementById('roleSwitch');
+      if (switcher) switcher.style.display = 'block';
+      return;
+    }
+    if (hash === 'projects') {
+      page('projects');
+      renderProjects();
+      return;
+    }
+    if (hash === 'creator') {
+      document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+      var creator = document.getElementById('creatorDashboardPage');
+      if (creator) creator.classList.add('active');
+      var switcher = document.getElementById('roleSwitch');
+      if (switcher) switcher.style.display = 'none';
+      return;
+    }
+    if (hash.indexOf('project/') === 0) {
+      openDetail(decodeURIComponent(hash.slice(8)));
+      return;
+    }
+    if (hash.indexOf('brand/') === 0) {
+      page('detail');
+      var view = hash.slice(6);
+      document.getElementById('detailFrame').src = 'brand-ops-prototype.html?view=' + encodeURIComponent(view) + '&embedded=1';
+    }
+  }
+
+  window.addEventListener('hashchange', applyRoute);
+  document.querySelectorAll('[data-page]').forEach(function (button) {
+    button.addEventListener('click', function () { if (button.dataset.page === 'projects') window.location.href = 'brand/?view=projects'; else setRoute('#' + button.dataset.page); });
+  });
+  document.querySelectorAll('[data-nav]').forEach(function (button, index) {
+    button.addEventListener('click', function () { setRoute('#brand/' + routeNames[index]); });
+  });
+  document.getElementById('toProjects').addEventListener('click', function () { window.location.href = 'brand/?view=projects'; });
+  document.getElementById('backProjects').addEventListener('click', function () { window.location.href = 'brand/?view=projects'; });
+  document.getElementById('roleSwitch').addEventListener('click', function () { setRoute('#creator'); });
+  document.getElementById('creatorRoleBack').addEventListener('click', function () { setRoute('#dashboard'); });
+
+  document.addEventListener('click', function (event) {
+    var project = event.target.closest('.project, .table-row, .project-table-row');
+    if (project && !event.target.closest('input, button')) {
+      var id = project.dataset.id || project.dataset.centerId;
+      if (id) window.location.href = 'brand/project/?project=' + encodeURIComponent(id);
+    }
+  });
+
+  applyRoute();
+})();
 </script></body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
